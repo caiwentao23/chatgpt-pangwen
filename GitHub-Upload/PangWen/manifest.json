@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "旁问 · ChatGPT 划词小窗",
+  "version": "1.0.0",
+  "minimum_chrome_version": "109",
+  "description": "在 ChatGPT 选中文字，另开临时小窗解释、举例或延伸阅读。保留原对话，由你确认发送。",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": ["contextMenus"],
+  "background": { "service_worker": "worker.js" },
+  "action": {
+    "default_title": "旁问 · 打开临时小窗",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  },
+  "commands": {
+    "explain": {
+      "suggested_key": { "default": "Alt+Q", "mac": "Alt+Q" },
+      "description": "在 ChatGPT 小窗解释选中文字"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["shared.js", "selection.js", "composer.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旁问 · ChatGPT 小窗</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="shared.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" alt="" width="36" height="36">
+    <h1>旁问</h1>
+    <span class="subtitle">ChatGPT 小窗</span>
+    <div id="shortcut" title="在 ChatGPT 网页上选中文字后使用快捷键"></div>
+  </header>
+  <main>
+    <form>
+      <div class="caption">
+        <label for="question">想了解什么？</label>
+        <button id="clear" type="button" hidden>清空</button>
+      </div>
+      <textarea id="question" rows="4" placeholder="输入一个概念，或在 ChatGPT 网页上选中文字后打开旁问…" spellcheck="false"></textarea>
+      <fieldset>
+        <legend>选择问法</legend>
+        <div id="modes"></div>
+      </fieldset>
+      <p id="error" role="alert" hidden></p>
+      <button id="submit" type="submit"></button>
+    </form>
+    <footer>发送前，请在临时聊天中选「非个性化」</footer>
+  </main>
+</body>
+</html>
